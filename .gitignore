@@ -1,0 +1,55 @@
+# Ignore everything by default
+*
+
+# Keep this allowlist file
+!.gitignore
+
+# Allowed root files
+!.env.example
+!docker-compose.yml
+!Dockerfile
+!LICENSE
+!local-deep-research-explanation.md
+!package.json
+!package-lock.json
+!pdm.lock
+!pyproject.toml
+!README.md
+!vite.config.js
+!setup.sh
+
+# Allowed source/script trees
+!scripts/
+!scripts/**
+!src/
+!src/**
+
+# Runtime artifacts / generated files inside allowed trees
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+node_modules/
+dist/
+build/
+coverage/
+
+.runtime/
+.venv/
+.pdm-python
+.env
+.env.*
+!.env.example
+
+*.log
+*.pid
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db

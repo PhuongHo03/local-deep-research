@@ -1097,14 +1097,14 @@ def _unique_options(*values):
 def _llm_simple_profiles(settings):
     return {
         "local": {
-            "url": settings.get_setting("llm.openai_endpoint.vllm.url", ""),
-            "model": settings.get_setting("llm.openai_endpoint.vllm.model", ""),
-            "api_key": settings.get_setting("llm.openai_endpoint.vllm.api_key", ""),
+            "url": settings.get_setting("llm.openai_endpoint.local.url", ""),
+            "model": settings.get_setting("llm.openai_endpoint.local.model", ""),
+            "api_key": settings.get_setting("llm.openai_endpoint.local.api_key", ""),
         },
         "cloud": {
-            "url": settings.get_setting("llm.openai_endpoint.nvidia.url", ""),
-            "model": settings.get_setting("llm.openai_endpoint.nvidia.model", ""),
-            "api_key": settings.get_setting("llm.openai_endpoint.nvidia.api_key", ""),
+            "url": settings.get_setting("llm.openai_endpoint.cloud.url", ""),
+            "model": settings.get_setting("llm.openai_endpoint.cloud.model", ""),
+            "api_key": settings.get_setting("llm.openai_endpoint.cloud.api_key", ""),
         },
     }
 
@@ -1117,7 +1117,7 @@ def api_get_llm_simple_config():
         settings = get_settings_manager()
         provider = normalize_provider(settings.get_setting("llm.provider", ""))
         profile = settings.get_setting("llm.openai_endpoint.profile", "")
-        mode = "local" if provider == "vllm" or profile == "vllm" else "cloud"
+        mode = "local" if provider == "vllm" or profile == "local" else "cloud"
         profiles = _llm_simple_profiles(settings)
         current_profile = profiles[mode]
         current_url = settings.get_setting("llm.openai_endpoint.url", "")
@@ -1184,16 +1184,16 @@ def api_save_llm_simple_config():
                 [
                     settings.set_setting("llm.provider", "vllm", commit=False),
                     settings.set_setting(
-                        "llm.openai_endpoint.profile", "vllm", commit=False
+                        "llm.openai_endpoint.profile", "local", commit=False
                     ),
                     settings.set_setting(
-                        "llm.openai_endpoint.vllm.url", url, commit=False
+                        "llm.openai_endpoint.local.url", url, commit=False
                     ),
                     settings.set_setting(
-                        "llm.openai_endpoint.vllm.model", model, commit=False
+                        "llm.openai_endpoint.local.model", model, commit=False
                     ),
                     settings.set_setting(
-                        "llm.openai_endpoint.vllm.api_key",
+                        "llm.openai_endpoint.local.api_key",
                         api_key,
                         commit=False,
                     ),
@@ -1206,16 +1206,16 @@ def api_save_llm_simple_config():
                         "llm.provider", "openai_endpoint", commit=False
                     ),
                     settings.set_setting(
-                        "llm.openai_endpoint.profile", "nvidia", commit=False
+                        "llm.openai_endpoint.profile", "cloud", commit=False
                     ),
                     settings.set_setting(
-                        "llm.openai_endpoint.nvidia.url", url, commit=False
+                        "llm.openai_endpoint.cloud.url", url, commit=False
                     ),
                     settings.set_setting(
-                        "llm.openai_endpoint.nvidia.model", model, commit=False
+                        "llm.openai_endpoint.cloud.model", model, commit=False
                     ),
                     settings.set_setting(
-                        "llm.openai_endpoint.nvidia.api_key",
+                        "llm.openai_endpoint.cloud.api_key",
                         api_key,
                         commit=False,
                     ),

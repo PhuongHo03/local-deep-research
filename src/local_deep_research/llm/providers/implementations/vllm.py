@@ -10,7 +10,7 @@ class VLLMProvider(OpenAICompatibleProvider):
 
     provider_name = "vLLM"
     api_key_setting = None  # type: ignore[assignment]
-    url_setting = "llm.openai_endpoint.vllm.url"  # type: ignore[assignment]
+    url_setting = "llm.openai_endpoint.local.url"  # type: ignore[assignment]
     default_base_url = "http://localhost:8000/v1"
     default_model = ""
 
@@ -18,8 +18,8 @@ class VLLMProvider(OpenAICompatibleProvider):
     company_name = "vLLM"
     is_cloud = False
 
-    _API_KEY_PATH = "llm.openai_endpoint.vllm.api_key"
-    _MODEL_PATH = "llm.openai_endpoint.vllm.model"
+    _API_KEY_PATH = "llm.openai_endpoint.local.api_key"
+    _MODEL_PATH = "llm.openai_endpoint.local.model"
 
     @classmethod
     def create_llm(cls, model_name=None, temperature=0.7, **kwargs):

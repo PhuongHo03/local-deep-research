@@ -672,7 +672,7 @@
     },
     "llm.openai_endpoint.profile": {
         "category": "llm_general",
-        "description": "Select which OpenAI-compatible endpoint profile to use. Custom keeps the legacy URL/API key/model fields; NVIDIA and vLLM use their dedicated fields below.",
+        "description": "Select which OpenAI-compatible endpoint profile to use. Custom keeps the legacy URL/API key/model fields; Cloud and Local use their dedicated fields below.",
         "editable": true,
         "max_value": null,
         "min_value": null,
@@ -683,12 +683,12 @@
                 "value": "custom"
             },
             {
-                "label": "NVIDIA API",
-                "value": "nvidia"
+                "label": "Cloud API",
+                "value": "cloud"
             },
             {
-                "label": "Local vLLM",
-                "value": "vllm"
+                "label": "Local API",
+                "value": "local"
             }
         ],
         "step": null,
@@ -697,13 +697,13 @@
         "value": "custom",
         "visible": true
     },
-    "llm.openai_endpoint.nvidia.url": {
+    "llm.openai_endpoint.cloud.url": {
         "category": "llm_general",
-        "description": "NVIDIA OpenAI-compatible endpoint URL. Fill this when you want the NVIDIA profile to route LLM calls to NVIDIA-hosted models.",
+        "description": "Cloud OpenAI-compatible endpoint URL.",
         "editable": true,
         "max_value": null,
         "min_value": null,
-        "name": "NVIDIA Endpoint URL",
+        "name": "Cloud Endpoint URL",
         "options": null,
         "step": null,
         "type": "LLM",
@@ -711,13 +711,13 @@
         "value": "",
         "visible": true
     },
-    "llm.openai_endpoint.nvidia.api_key": {
+    "llm.openai_endpoint.cloud.api_key": {
         "category": "llm_general",
-        "description": "API key for the NVIDIA OpenAI-compatible endpoint.",
+        "description": "API key for the cloud OpenAI-compatible endpoint.",
         "editable": true,
         "max_value": null,
         "min_value": null,
-        "name": "NVIDIA API Key",
+        "name": "Cloud API Key",
         "options": null,
         "step": null,
         "type": "LLM",
@@ -725,13 +725,13 @@
         "value": "",
         "visible": true
     },
-    "llm.openai_endpoint.nvidia.model": {
+    "llm.openai_endpoint.cloud.model": {
         "category": "llm_general",
-        "description": "Model ID to use when the NVIDIA profile is selected.",
+        "description": "Model ID to use when the cloud profile is selected.",
         "editable": true,
         "max_value": null,
         "min_value": null,
-        "name": "NVIDIA Model",
+        "name": "Cloud Model",
         "options": null,
         "step": null,
         "type": "LLM",
@@ -739,13 +739,13 @@
         "value": "",
         "visible": true
     },
-    "llm.openai_endpoint.vllm.url": {
+    "llm.openai_endpoint.local.url": {
         "category": "llm_general",
-        "description": "Local vLLM OpenAI-compatible endpoint URL, usually ending in /v1.",
+        "description": "Local OpenAI-compatible endpoint URL, usually ending in /v1.",
         "editable": true,
         "max_value": null,
         "min_value": null,
-        "name": "vLLM Endpoint URL",
+        "name": "Local Endpoint URL",
         "options": null,
         "step": null,
         "type": "LLM",
@@ -753,13 +753,13 @@
         "value": "http://localhost:8000/v1",
         "visible": true
     },
-    "llm.openai_endpoint.vllm.api_key": {
+    "llm.openai_endpoint.local.api_key": {
         "category": "llm_general",
-        "description": "Optional API key for local vLLM if your server requires one. Leave blank for no-auth local vLLM.",
+        "description": "Optional API key for the local endpoint if your server requires one.",
         "editable": true,
         "max_value": null,
         "min_value": null,
-        "name": "vLLM API Key",
+        "name": "Local API Key",
         "options": null,
         "step": null,
         "type": "LLM",
@@ -767,13 +767,13 @@
         "value": "",
         "visible": true
     },
-    "llm.openai_endpoint.vllm.model": {
+    "llm.openai_endpoint.local.model": {
         "category": "llm_general",
-        "description": "Model ID served by your local vLLM endpoint.",
+        "description": "Model ID served by your local endpoint.",
         "editable": true,
         "max_value": null,
         "min_value": null,
-        "name": "vLLM Model",
+        "name": "Local Model",
         "options": null,
         "step": null,
         "type": "LLM",

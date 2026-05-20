@@ -215,7 +215,7 @@ def _get_context_window_for_provider(provider_type, settings_snapshot=None):
             "custom",
             settings_snapshot=settings_snapshot,
         )
-        if provider_type == "vllm" or profile == "vllm":
+        if provider_type == "vllm" or profile == "local":
             provider_type = "vllm"
 
     if provider_type in ["ollama", "llamacpp", "lmstudio", "vllm"]:
@@ -540,7 +540,7 @@ def get_llm(
             settings_snapshot=settings_snapshot,
         )
 
-        if endpoint_profile in {"nvidia", "vllm"}:
+        if endpoint_profile in {"cloud", "local"}:
             profile_prefix = f"llm.openai_endpoint.{endpoint_profile}"
             profile_model = get_setting_from_snapshot(
                 f"{profile_prefix}.model",
@@ -549,7 +549,7 @@ def get_llm(
             )
             if profile_model and str(profile_model).strip():
                 model_name = str(profile_model).strip().strip("\"'").strip()
-            elif endpoint_profile == "nvidia" and model_name:
+            elif endpoint_profile == "cloud" and model_name:
                 model_name = model_name.strip().strip("\"'").strip()
             else:
                 model_name = ""

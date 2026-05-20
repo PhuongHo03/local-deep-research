@@ -269,71 +269,23 @@ def check_env_setting(key: str) -> str | None:
         See: https://github.com/LearningCircuit/local-deep-research/pull/3362
 
     """
-    endpoint_profile = os.getenv("LDR_LLM_OPENAI_ENDPOINT_PROFILE")
-    profile_aliases = {
-        "cloud": ("openai_endpoint", "CLOUD"),
-        "local": ("vllm", "LOCAL"),
-        "nvidia": ("openai_endpoint", "NVIDIA"),
-        "vllm": ("vllm", "VLLM"),
-    }
-    if endpoint_profile in profile_aliases:
-        provider_value, env_profile = profile_aliases[endpoint_profile]
-        if key == "llm.provider" and os.getenv("LDR_LLM_PROVIDER") is None:
-            return provider_value
-
-        profile_prefix = f"LDR_LLM_OPENAI_ENDPOINT_{env_profile}"
-        profile_env_names = {
-            "llm.model": f"{profile_prefix}_MODEL",
-            "llm.openai_endpoint.url": f"{profile_prefix}_URL",
-            "llm.openai_endpoint.api_key": f"{profile_prefix}_API_KEY",
-            "llm.openai_endpoint.profile": "LDR_LLM_OPENAI_ENDPOINT_PROFILE",
-            "llm.openai_endpoint.nvidia.model": "LDR_LLM_OPENAI_ENDPOINT_CLOUD_MODEL",
-            "llm.openai_endpoint.nvidia.url": "LDR_LLM_OPENAI_ENDPOINT_CLOUD_URL",
-            "llm.openai_endpoint.nvidia.api_key": "LDR_LLM_OPENAI_ENDPOINT_CLOUD_API_KEY",
-            "llm.openai_endpoint.vllm.model": "LDR_LLM_OPENAI_ENDPOINT_LOCAL_MODEL",
-            "llm.openai_endpoint.vllm.url": "LDR_LLM_OPENAI_ENDPOINT_LOCAL_URL",
-            "llm.openai_endpoint.vllm.api_key": "LDR_LLM_OPENAI_ENDPOINT_LOCAL_API_KEY",
-        }
-        profile_env_name = profile_env_names.get(key)
-        if profile_env_name:
-            if key == "llm.openai_endpoint.profile" and endpoint_profile in {
-                "cloud",
-                "local",
-            }:
-                return "vllm" if endpoint_profile == "local" else "nvidia"
-            profile_value = os.getenv(profile_env_name)
-            if profile_value is not None and profile_value != "":
-                logger.debug(
-                    f"Overriding {key} setting from environment variable."
-                )
-                return profile_value
-            if key.endswith(".api_key"):
-                return None
-
     env_aliases = {
-        "embeddings.openai.api_key": [
-            "LDR_EMBEDDINGS_CLOUD_API_KEY",
-            "LDR_EMBEDDINGS_OPENAI_API_KEY",
-        ],
-        "embeddings.openai.base_url": [
-            "LDR_EMBEDDINGS_CLOUD_BASE_URL",
-            "LDR_EMBEDDINGS_OPENAI_BASE_URL",
-        ],
-        "embeddings.openai.model": [
-            "LDR_EMBEDDINGS_CLOUD_MODEL",
-            "LDR_EMBEDDINGS_OPENAI_MODEL",
-        ],
-        "embeddings.openai.dimensions": [
-            "LDR_EMBEDDINGS_CLOUD_DIMENSIONS",
-            "LDR_EMBEDDINGS_OPENAI_DIMENSIONS",
-        ],
+        "llm.openai_endpoint.cloud.api_key": "LDR_LLM_OPENAI_ENDPOINT_CLOUD_API_KEY",
+        "llm.openai_endpoint.cloud.model": "LDR_LLM_OPENAI_ENDPOINT_CLOUD_MODEL",
+        "llm.openai_endpoint.cloud.url": "LDR_LLM_OPENAI_ENDPOINT_CLOUD_URL",
+        "llm.openai_endpoint.local.api_key": "LDR_LLM_OPENAI_ENDPOINT_LOCAL_API_KEY",
+        "llm.openai_endpoint.local.model": "LDR_LLM_OPENAI_ENDPOINT_LOCAL_MODEL",
+        "llm.openai_endpoint.local.url": "LDR_LLM_OPENAI_ENDPOINT_LOCAL_URL",
+        "embeddings.openai.api_key": "LDR_EMBEDDINGS_CLOUD_API_KEY",
+        "embeddings.openai.base_url": "LDR_EMBEDDINGS_CLOUD_BASE_URL",
+        "embeddings.openai.model": "LDR_EMBEDDINGS_CLOUD_MODEL",
+        "embeddings.openai.dimensions": "LDR_EMBEDDINGS_CLOUD_DIMENSIONS",
     }
-    env_variable_names = env_aliases.get(
-        key, [f"LDR_{'_'.join(key.split('.')).upper()}"]
+    env_variable_name = env_aliases.get(
+        key, f"LDR_{'_'.join(key.split('.')).upper()}"
     )
-    env_variable_name = env_variable_names[0]
     env_value = None
-    for candidate_env_name in env_variable_names:
+    for candidate_env_name in (env_variable_name,):
         candidate_env_value = os.getenv(candidate_env_name)
         if candidate_env_value is not None:
             env_variable_name = candidate_env_name

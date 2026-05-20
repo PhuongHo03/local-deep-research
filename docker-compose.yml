@@ -29,7 +29,7 @@ services:
       - "host.docker.internal:host-gateway"
 
     ports:
-      - "5000:5000"
+      - "${LDR_BACKEND_PORT:-5000}:5000"
     environment:
       # ============================================================================
       # Full configuration reference: docs/CONFIGURATION.md
@@ -179,7 +179,7 @@ services:
     # For NVIDIA GPU support, use docker-compose.gpu.override.yml
     # For AMD GPU support (future), use docker-compose.amd.override.yml
 
-    container_name: ollama_service
+    # No fixed container_name: Compose project isolation prevents provider conflicts.
     # No custom entrypoint — uses the upstream image default (`ollama serve`).
     # Considered-and-rejected: pre-pulling ${MODEL:-gemma3:12b} via
     # scripts/ollama_entrypoint.sh on container start. That had three
@@ -211,7 +211,6 @@ services:
 
   searxng:
     image: searxng/searxng:latest@sha256:6dd0dffc05a75d92bbacd858953b4e93b8f709403c3fb1fb8a33ca8fd02e40a4
-    container_name: searxng
     networks:
       - ldr-network
     security_opt:

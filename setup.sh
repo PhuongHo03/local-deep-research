@@ -136,10 +136,16 @@ check_prerequisites() {
 load_env_file() {
   local env_file="$ROOT_DIR/.env"
   local template_file="$ROOT_DIR/.env.template"
+  local example_file="$ROOT_DIR/.env.example"
 
-  if [[ ! -f "$env_file" ]] && [[ -f "$template_file" ]]; then
-    log "No .env found. Creating .env from .env.template"
-    cp "$template_file" "$env_file"
+  if [[ ! -f "$env_file" ]]; then
+    if [[ -f "$template_file" ]]; then
+      log "No .env found. Creating .env from .env.template"
+      cp "$template_file" "$env_file"
+    elif [[ -f "$example_file" ]]; then
+      log "No .env found. Creating .env from .env.example"
+      cp "$example_file" "$env_file"
+    fi
   fi
 
   if [[ -f "$env_file" ]]; then
@@ -149,7 +155,7 @@ load_env_file() {
     source "$env_file"
     set +a
   else
-    log "No .env or .env.template found. Continuing with current environment."
+    log "No .env, .env.template, or .env.example found. Continuing with current environment."
   fi
 }
 
@@ -404,7 +410,7 @@ compose_up() {
   fi
 
   log "Starting Docker services on backend port ${backend_port}"
-  (cd "$ROOT_DIR" && "${COMPOSE_CMD[@]}" "${compose_files[@]}" up -d "${build_args[@]}")
+  (cd "$ROOT_DIR" && LDR_BACKEND_PORT="$backend_port" "${COMPOSE_CMD[@]}" "${compose_files[@]}" up -d "${build_args[@]}")
 
   printf '%s' "$image_hash" > "$IMAGE_BUILD_HASH_FILE"
 }
